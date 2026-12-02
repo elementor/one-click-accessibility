@@ -188,10 +188,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 7. Scanner dashboard: Track your site's accessibility scans, monitor open issues, and follow progress over time.
 
 == Changelog ==
-= 4.1.5 – 2026-11-09 =
+= 4.1.5 – 2026-12-03 =
 * Tweak: Moved the Ally menu to the main WordPress sidebar
 * Tweak: Renamed the sidebar menu title to Ally
 * Fix: Removed duplicated scripts
+* Tweak: Hardened inline asset placeholder handling in the remediation runner
 
 = 4.1.4 – 2026-08-24 =
 * Tweak: Versioned the rendered-HTML cache so previously cached (potentially corrupted) HTML is regenerated after the rendering pipeline changes
