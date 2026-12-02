@@ -318,17 +318,23 @@ class Remediation_Runner {
 	 * Replace inline <script> and <style> blocks with placeholder comments
 	 * so their contents survive the DOMDocument load/save round-trip intact.
 	 *
+	 * Placeholder keys carry a random per-request token: the buffer may contain
+	 * visitor-controlled text (comments, search terms) that libxml can serialize
+	 * as a literal `<!--...-->` inside an attribute, so a guessable key would let
+	 * a visitor choose where the original markup gets restored.
+	 *
 	 * @param string $buffer Raw page HTML.
 	 * @return array{0:string,1:array<string,string>} Protected buffer and map of placeholder keys to original blocks.
 	 */
 	private function stash_inline_assets( string $buffer ): array {
 		$placeholders = [];
 		$pattern       = '/<(script|style)\b[^>]*>.*?<\/\1>/is';
+		$token         = bin2hex( random_bytes( 16 ) );
 
 		$protected = preg_replace_callback(
 			$pattern,
-			static function ( $matches ) use ( &$placeholders ) {
-				$key                 = 'EA11YPROTECT' . count( $placeholders );
+			static function ( $matches ) use ( &$placeholders, $token ) {
+				$key                 = 'EA11YPROTECT_' . $token . '_' . count( $placeholders );
 				$placeholders[ $key ] = $matches[0];
 				return '<!--' . $key . '-->';
 			},
@@ -348,17 +354,10 @@ class Remediation_Runner {
 	 */
 	private function restore_inline_assets( string $html, array $placeholders ): string {
 		foreach ( $placeholders as $key => $original ) {
-			$pattern  = '/<!--\s*' . preg_quote( $key, '/' ) . '\s*-->/';
-			$replaced = preg_replace_callback(
-				$pattern,
-				static function () use ( $original ) {
-					return $original;
-				},
-				$html,
-				1
-			);
-			if ( null !== $replaced ) {
-				$html = (string) $replaced;
+			$placeholder = '<!--' . $key . '-->';
+			$position    = strpos( $html, $placeholder );
+			if ( false !== $position ) {
+				$html = substr_replace( $html, $original, $position, strlen( $placeholder ) );
 			}
 		}
 

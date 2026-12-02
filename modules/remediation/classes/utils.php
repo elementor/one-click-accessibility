@@ -143,7 +143,7 @@ class Utils {
 	 * previously cached HTML is treated as stale and regenerated on the next
 	 * request instead of being served as-is.
 	 */
-	const HTML_CACHE_VERSION = '2';
+	const HTML_CACHE_VERSION = '3';
 
 	/**
 	 * Versioned hash used to validate cached rendered HTML.

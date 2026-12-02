@@ -107,6 +107,7 @@ More accessibility features are on the way, so stay tuned!
 == Related Plugins ==
 * [Email Deliverability](https://wordpress.org/plugins/site-mailer/): Manage transactional emails with ease. High deliverability, detailed logs and statistics, and no SMTP plugins needed.
 * [Image Optimizer](https://wordpress.org/plugins/image-optimization/): Compress and optimize your images, giving you leaner, faster websites. Automatically optimize any new image you upload or run a bulk optimization process for existing uploads.
+* [Sticklight](https://stkl.it/repoally): Accessibility doesn't stop at the WordPress site. Your clients' customers use the portals, booking tools and dashboards you build around the site too, and they deserve the same access. Sticklight, from the team behind Elementor, lets agencies build those apps with AI and review them before launch with Production Ready checks for accessibility, alongside security, SEO and quality. Checks help you catch issues early; your team decides what ships.
 
 
 == Installation ==
