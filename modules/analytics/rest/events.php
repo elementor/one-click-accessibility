@@ -27,12 +27,12 @@ class Events extends Route_Base {
 	/**
 	 * Maximum number of events accepted in a single request.
 	 */
-	private const MAX_EVENTS_PER_REQUEST = 50;
+	private const MAX_EVENTS_PER_REQUEST = 25;
 
 	/**
 	 * Maximum requests allowed per rate-limit window.
 	 */
-	private const RATE_LIMIT_REQUESTS = 30;
+	private const RATE_LIMIT_REQUESTS = 20;
 
 	/**
 	 * Rate-limit window length in seconds.
