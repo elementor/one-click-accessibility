@@ -31,7 +31,12 @@ class Route_Base extends Route {
 		return '';
 	}
 
-	public function post_permission_callback( \WP_REST_Request $request ): bool {
+	/**
+	 * @param \WP_REST_Request $request
+	 *
+	 * @return bool|\WP_Error
+	 */
+	public function post_permission_callback( \WP_REST_Request $request ) {
 		return ! $this->auth || $this->get_permission_callback( $request );
 	}
 
