@@ -4,7 +4,7 @@ Tags: Web Accessibility, Accessibility, A11Y, WCAG, Accessibility Statement
 Requires at least: 6.7
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 4.1.5
+Stable tag: 4.1.6
 License: GPLv2 or later
 
 Ally is a free, powerful, and user-friendly plugin that helps WordPress creators build more accessible websites with ease.
@@ -188,6 +188,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 7. Scanner dashboard: Track your site's accessibility scans, monitor open issues, and follow progress over time.
 
 == Changelog ==
+= 4.1.6 – 2026-12-23 =
+* Tweak: Hardened the analytics events endpoint
+* Tweak: Updated internal packages
+
 = 4.1.5 – 2026-12-03 =
 * Tweak: Moved the Ally menu to the main WordPress sidebar
 * Tweak: Renamed the sidebar menu title to Ally

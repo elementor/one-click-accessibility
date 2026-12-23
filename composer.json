@@ -29,12 +29,18 @@
 		"ext-ctype": "*",
 		"ext-mbstring": "*",
 		"elementor/wp-notifications-package": "^1.2.0",
-		"elementor/wp-one-package": "1.0.74"
+		"elementor/wp-one-package": "1.0.76"
 	},
 	"config": {
 		"allow-plugins": {
 			"composer/installers": true,
 			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"audit": {
+			"ignore": {
+				"PKSA-34nn-8jjm-w4x3": "elementor/eunit requires composer/installers ~1.0; no patched 1.x exists (GHSA-cq4x-wmwc-7frq).",
+				"GHSA-cq4x-wmwc-7frq": "elementor/eunit requires composer/installers ~1.0; no patched 1.x exists."
+			}
 		}
 	},
 	"repositories": [
