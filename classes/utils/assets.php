@@ -130,6 +130,7 @@ class Assets {
 
 		// add translation support
 		wp_set_script_translations( $handle, 'pojo-accessibility' );
+		self::add_lazy_chunk_translations( $handle, $dir, $url );
 
 		if ( ! $with_css ) {
 			return;
@@ -176,10 +177,52 @@ class Assets {
 			}
 
 			wp_enqueue_script( $chunk_handle, $url . $chunk_file, $chunk_deps, $version, true );
+			// Split chunks get their own JSON file from translate.wordpress.org.
+			wp_set_script_translations( $chunk_handle, 'pojo-accessibility' );
 			$chunk_handles[] = $chunk_handle;
 		}
 
 		return $chunk_handles;
+	}
+
+	/**
+	 * Lazy chunks (`import()`, e.g. chunk-page-design.js) are loaded by the webpack runtime,
+	 * not by WordPress, so WordPress never loads their JSON translation files. Load them here
+	 * and hand them to wp.i18n before the entry script runs.
+	 *
+	 * Only entries that are code-split (more than one file in chunks-manifest.json) can load
+	 * lazy chunks, so other entries are skipped.
+	 */
+	private static function add_lazy_chunk_translations( string $entry_handle, string $dir, string $url ): void {
+		$manifest = self::load_chunks_manifest( $dir );
+
+		if ( empty( $manifest[ $entry_handle ] ) || count( $manifest[ $entry_handle ] ) < 2 ) {
+			return;
+		}
+
+		$listed = array_merge( ...array_values( $manifest ) );
+
+		foreach ( glob( $dir . '*.js' ) ?: [] as $file ) {
+			$chunk_file = basename( $file );
+			if ( in_array( $chunk_file, $listed, true ) ) {
+				continue;
+			}
+
+			// Registered (never enqueued) only so load_script_textdomain() can resolve the file's translations.
+			$chunk_handle = 'ea11y-lazy-chunk-' . basename( $chunk_file, '.js' );
+			wp_register_script( $chunk_handle, $url . $chunk_file, [], \EA11Y_VERSION, true );
+
+			$json = load_script_textdomain( $chunk_handle, 'pojo-accessibility' );
+			if ( ! $json ) {
+				continue;
+			}
+
+			wp_add_inline_script(
+				$entry_handle,
+				'( function( domain, translations ) { var localeData = translations.locale_data[ domain ] || translations.locale_data.messages; localeData[""].domain = domain; wp.i18n.setLocaleData( localeData, domain ); } )( "pojo-accessibility", ' . $json . ' );',
+				'before'
+			);
+		}
 	}
 
 	private static function load_chunks_manifest( string $dir ): array {
